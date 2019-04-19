@@ -1,4 +1,4 @@
-POST /api/send-email
+POST /api/send-email/        (note the trailing slash!)
 
 ```
 {
