@@ -32,10 +32,10 @@ gr.Interface(fn=predict,
 **The data flow is as follows:**
 
 1. When a user uploads an image and clicks submit, the image is **serialized** into a `base64` format so that it can be sent to `/api/predict` on the server where the gradio application is running
-1. Based on the `type` of the input component, `gradio` automatically applies certain **preprocessing** steps to convert the input image into the format that the user's prediction `fn` expects. In this case, the base64 image is converted to the `PIL` image format.
+1. Based on the `type` of the input component, `gradio` automatically applies certain **preprocessing** steps to convert the input image into the format that the user's prediction `fn` expects. In this case, the [base64 image is converted](https://github.com/gradio-app/gradio/blob/10e1f7c8fffb0db80a404ae0e4abb12c0496d9e1/gradio/inputs.py#L833) to the `PIL` image format.
 1. Then the image is run through the `fn` and in this case, a dictionary of labels is returned
-1. The labels are **postprocessed** into the appropriate format based on the parameters of the `Label` component the user specifies. In this case, the postprocessing identifies the 3 label with the highest confidence
-1. Then this output is **serialized** to send to the front end and displayed
+1. The labels are **postprocessed** into the appropriate format based on the parameters of the `Label` component the user specifies. In this case, the postprocessing identifies the [3 label with the highest confidence](https://github.com/gradio-app/gradio/blob/10e1f7c8fffb0db80a404ae0e4abb12c0496d9e1/gradio/outputs.py#L121). Depending on the component [e.g. `Image` output](https://github.com/gradio-app/gradio/blob/10e1f7c8fffb0db80a404ae0e4abb12c0496d9e1/gradio/outputs.py#L255), the resulting output may also need to be **serialized**
+1. Then this serialized output is sent to the front end and displayed
 
 ### 2. "API mode" (when a user loads a model or Space using `Interface.load()`)
 
@@ -51,9 +51,9 @@ gr.Interface.load("huggingface/google/vit-base-patch16-224").launch()
 **The data flow is as follows:**
 
 1. When a user uploads an image and clicks submit, the image is **serialized** into a `base64` format so that it can be sent to `/api/predict` on the server where the gradio application is running
-1. Based on the type of the inference API endpoint, `gradio` automatically applies certain **preprocessing** steps to convert the input image into a particular format. In this case, the base64 image is converted to a file and the filepath is returned.
+1. Based on the type of the inference API endpoint, `gradio` automatically applies certain **preprocessing** steps to convert the input image into a particular format. In this case, the base64 image is converted to a RGB file and the filepath is returned.
 1. Based on the type of input component, `gradio` automatically again **serializes** the data to convert it to a format that can be sent to the API endpoint on the Hugging Face Hub.
 1. Then the image is sent to the inference API endpoint and some response is returned
 1. `gradio` **deserializes** the response data to get a dictionary of labels
-1. Based on the type of the inference API endpoint, `gradio` automatically applies certain **postprocessing** steps to convert the dictionary of labels into a particular format. In this case, the label with the highest confidence is extracted and passed along with rest of the dictionary of labels 
-1. Then this output is **serialized** to send to the front end and displayed
+1. Based on the type of the inference API endpoint, `gradio` automatically applies certain **postprocessing** steps to convert the dictionary of labels into a particular format. In this case, the label with the highest confidence is extracted and passed along with rest of the dictionary of labels. 
+1. Then this output sent to the front end and displayed
