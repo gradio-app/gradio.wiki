@@ -39,7 +39,7 @@ gr.Interface(fn=predict,
 
 ### 2. "API mode" (when a user loads a model or Space using `Interface.load()`)
 
-Let's take this [image classification Space (abidlabs/vision-transformer)](https://hf.space/gradioiframe/abidlabs/vision-transformer/+)  as an example:
+This special case is used when building a Gradio demo on top of a Space or Model on the Hub using the inference API endpoint. Let's take this [image classification Space (abidlabs/vision-transformer)](https://hf.space/gradioiframe/abidlabs/vision-transformer/+)  as an example:
 
 ```python
 import gradio as gr
@@ -50,5 +50,10 @@ gr.Interface.load("huggingface/google/vit-base-patch16-224").launch()
 
 **The data flow is as follows:**
 
-* a
-* b 
+1. When a user uploads an image and clicks submit, the image is **serialized** into a `base64` format so that it can be sent to `/api/predict` on the server where the gradio application is running
+1. Based on the type of the inference API endpoint, `gradio` automatically applies certain **preprocessing** steps to convert the input image into a particular format. In this case, the base64 image is converted to a file and the filepath is returned.
+1. Based on the type of input component, `gradio` automatically again **serializes** the data to convert it to a format that can be sent to the API endpoint on the Hugging Face Hub.
+1. Then the image is sent to the inference API endpoint and some response is returned
+1. `gradio` **deserializes** the response data to get a dictionary of labels
+1. Based on the type of the inference API endpoint, `gradio` automatically applies certain **postprocessing** steps to convert the dictionary of labels into a particular format. In this case, the label with the highest confidence is extracted and passed along with rest of the dictionary of labels 
+1. Then this output is **serialized** to send to the front end and displayed
