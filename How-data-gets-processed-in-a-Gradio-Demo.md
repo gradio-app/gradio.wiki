@@ -1,5 +1,3 @@
-## How does data get processed when a user uses a Gradio demo?
-
 ### 1. Standard data flow (when a user provides a prediction `fn`, `inputs`, and `outputs` to construct an `Interface`)
  
 Let's take this [image classification Space (abidlabs/pytorch-image-classifier)](https://hf.space/gradioiframe/abidlabs/vision-transformer/+)  as an example:
