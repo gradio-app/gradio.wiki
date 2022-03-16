@@ -31,9 +31,11 @@ gr.Interface(fn=predict,
 
 **The data flow is as follows:**
 
-* a
-* b 
-
+1. When a user uploads an image and clicks submit, the image is **serialized** into a `base64` format so that it can be sent to `/api/predict` on the server where the gradio application is running
+1. Based on the `type` of the input component, `gradio` automatically applies certain **preprocessing** steps to convert the input image into the format that the user's prediction `fn` expects. In this case, the base64 image is converted to the `PIL` image format.
+1. Then the image is run through the `fn` and in this case, a dictionary of labels is returned
+1. The labels are **postprocessed** into the appropriate format based on the parameters of the `Label` component the user specifies. In this case, the postprocessing identifies the 3 label with the highest confidence
+1. Then this output is **serialized** to send to the front end and displayed
 
 ### 2. "API mode" (when a user loads a model or Space using `Interface.load()`)
 
