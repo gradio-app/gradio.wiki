@@ -16,4 +16,4 @@ This is an estimation message example:
 }
 ```
 
-You can see the Queue endpoints from [here](https://github.com/gradio-app/gradio/blob/d7e5251c5ec5d581d7fdf6d0391f4a783e4f1171/gradio/routes.py#L277-L302), Configuration from [here](https://github.com/gradio-app/gradio/blob/release-new-queue-beta/gradio/blocks.py#L771), Queue logic from [here](https://github.com/gradio-app/gradio/blob/release-new-queue-beta/gradio/event_queue.py)
+You can see the Queue endpoints [here](https://github.com/gradio-app/gradio/blob/d7e5251c5ec5d581d7fdf6d0391f4a783e4f1171/gradio/routes.py#L277-L302)
