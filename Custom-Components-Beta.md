@@ -1,0 +1,82 @@
+# Custom Component Beta
+
+# Installation
+
+You can install the latest version by checking [https://pypi.org/project/gradio/#history](https://pypi.org/project/gradio/3.45.0b6/#history)
+
+```bash
+pip install gradio==3.45.0b8
+```
+
+# Getting started
+
+Installing the latest beta will give you access to a new `gradio_component` CLI.
+
+Bootstrap a new template by running the following:
+
+```bash
+# bootstrap a new app and component
+gradio_component create MyComponent --template Textbox --install
+cd mycomponent
+# start the dev server
+gradio_component dev
+```
+
+## `gradio_component create`
+
+This creates a new folder containing a new custom component and a demo.
+
+### `--template <ComponentName>`
+
+This tells the `create` command to use a specific component as the template, copying the backend and frontend files for that component into the template. This value must be identical to a core components classname (`Image`, `Textbox`, etc.).
+
+Omitting this option will create a very simple template that simply displays the value as JSON.
+
+### `--install`
+
+This is a boolean which dictates whether or not the CLI should install the python and javascript packages for you (highly recommended).
+
+### `--npm-install <install command>`
+
+When `--install` is passed, by default the `create` command will run `npm i` to install the javascript dependencies. If you wish to pass additional flags or use a different package manager then you can use this option. If the command contains spaces, remeber to wrap it in quotes. eg: `--npm-install "pnpm i"`
+
+## `gradio_component dev`
+
+This command will start a dev server with hot module reloading and serve the gradio app found in `/demo/app.py`. Modifying anything in the `demo`, `backend`, or `frontend`, folders (more on this soon) will cause the application to reload automatically.
+
+### `--app <path>`
+
+If your demo is located somewhere other than `demo/app.py` you can use this option to launch a different file.
+
+### `--component_directory  <dir>`
+
+By default, the `dev` command expect the current working directory (`.`) to be the location of your custom component, however if this is not the case (for example if you have multiple custom components or a more complex repo) then you can set this option with the path to the directory containing your custom components.
+
+# Component structure
+
+When you create a new custom component you will see that the template contains three new folders:
+
+- `backend`
+- `demo`
+- `frontend`
+
+## `/demo`
+
+The demo folder contains your demo (in `app.py`). This is a regular gradio application, feel free to modify this file to be a better demonstration of your custom component.
+
+## `/backend`
+
+This folder contains the python source files for your custom component. 
+
+## `/frontend`
+
+This folder contains the frontend for your custom component. It contains three standard folders but can contain any number of additional miscellaneous folders:
+
+- `/example`
+    - This folder contains the source code for the example variant of this component, which is used when a user generates example for a gradio app using this component
+- `/interactive`
+    - This folder contains the interactive version of your component which is used either when `interactive=True` or when the component is used as an input (and doesn’t have `interactive=False`).
+- `/static`
+    - This folder contains the static version of your component which is used either when `interactive=False` or when the component is not used as an input (and doesn’t have `interactive=True`).
+
+Only the `static` folder is required the others are optional.
