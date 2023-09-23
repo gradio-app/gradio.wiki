@@ -1,5 +1,9 @@
 # Custom Component Beta
 
+> A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y
+>
+> [![Gradio custom component tutorial video thumbnail](https://img.youtube.com/vi/6gt_CgD8r4Y/0.jpg)](https://www.youtube.com/watch?v=6gt_CgD8r4Y)
+
 # Installation
 
 You can install the latest version by checking [https://pypi.org/project/gradio/#history](https://pypi.org/project/gradio/3.45.0b6/#history)
