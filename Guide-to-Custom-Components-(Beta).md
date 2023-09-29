@@ -73,7 +73,11 @@ demo.launch()
 
 Gradio will render the top image as interactive and the bottom image as static. When you design custom components, you **must** accept the `interactive` keyword in your component constructor, and in the frontend, you can create different versions of your component depending on whether this parameter is True of False.
 
-2. 
+2. The `value` and how it is preprocessed/postprocessed
+
+The most important attribute of a component is its `value`. Every component has a `value` and it is this value that is typically set by the user in the frontend (if the component is interactive) or displayed to the user. It is also this value that is sent to the backend function when a user triggers an event, or returned by the user's function e.g. at the end of a prediction. 
+
+So this value is passed around quite a bit -- but sometimes the format of the value needs to change 
 
 
 # Installation
