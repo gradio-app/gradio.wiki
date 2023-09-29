@@ -4,7 +4,7 @@
 >
 > [![Gradio custom component tutorial video thumbnail](https://img.youtube.com/vi/6gt_CgD8r4Y/0.jpg)](https://www.youtube.com/watch?v=6gt_CgD8r4Y)
 
-# Overview
+# Introduction
 
 Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
 
@@ -20,7 +20,7 @@ Note: you can skip this section, if you are familiar with the internals of the G
 You can install the latest version by checking [https://pypi.org/project/gradio/#history](https://pypi.org/project/gradio/3.45.0b6/#history)
 
 ```bash
-pip install gradio==3.45.0b8
+pip install gradio==3.45.0b9
 ```
 
 # Getting started
