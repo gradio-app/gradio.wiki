@@ -8,16 +8,25 @@
 
 Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
 
-This Guide covers the process of creating your own custom component. We'd love to get your feedback on this process, particularly before we release 4.0.
+This Guide covers the process of creating your own custom component. **We'd love to get your feedback** on this process, particularly before we release 4.0. 
+
+**Prerequisites**:
+
+Besides a working familiarity with the `gradio` library, you'll also need to know some basic Python and/or JavaScript (Svelte), depending on the kind of Custom Component you are trying to create. Custom  
 
 # Gradio Concepts
 
-Note: you can skip this section, if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
+_Note_: you can skip this section, if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
 
 
 # Installation
 
-You can install the latest version by checking [https://pypi.org/project/gradio/#history](https://pypi.org/project/gradio/3.45.0b6/#history)
+You will need to have:
+
+* [Python 3.8+](https://www.python.org/downloads/)
+* [Node.js v16.14+](https://nodejs.dev/en/download/package-manager/)
+* [pnpm 8.1+](https://pnpm.io/8.x/installation)
+* A version of `gradio` that supports Custom Components. Currently, we recommend:
 
 ```bash
 pip install gradio==3.45.0b9
