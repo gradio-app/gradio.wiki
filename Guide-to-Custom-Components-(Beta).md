@@ -4,6 +4,17 @@
 >
 > [![Gradio custom component tutorial video thumbnail](https://img.youtube.com/vi/6gt_CgD8r4Y/0.jpg)](https://www.youtube.com/watch?v=6gt_CgD8r4Y)
 
+# Overview
+
+Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
+
+This Guide covers the process of creating your own custom component. We'd love to get your feedback on this process, particularly before we release 4.0.
+
+# Gradio Concepts
+
+Note: you can skip this section, if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
+
+
 # Installation
 
 You can install the latest version by checking [https://pypi.org/project/gradio/#history](https://pypi.org/project/gradio/3.45.0b6/#history)
@@ -84,3 +95,5 @@ This folder contains the frontend for your custom component. It contains three s
     - This folder contains the static version of your component which is used either when `interactive=False` or when the component is not used as an input (and doesn’t have `interactive=True`).
 
 Only the `static` folder is required the others are optional.
+
+# Examples
