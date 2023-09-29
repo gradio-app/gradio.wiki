@@ -22,9 +22,58 @@ In all three cases, you generally don't need to know Python or Svelte *too* deep
 
 # Gradio Concepts
 
+In this section, we discuss a few important concepts when it comes to components in Gradio
+
 _Note_: you can skip this section, if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
 
+**1. Interactive vs. Static**
 
+Every component in Gradio comes in a `static` variant, and most come in an `interactive` version as well. The `static` version is used when a component is *displaying* a value, and the user can NOT change that value by interacting with the Gradio user interface. The `interactive` version is used when the user is able to change the value by interacting with the Gradio UI.
+
+Let's see some examples:
+
+```py
+import gradio as gr
+
+with gr.Blocks() as demo:
+   gr.Textbox(value="Hello", interactive=True)
+   gr.Textbox(value="Hello", interactive=False)
+
+demo.launch()
+```
+
+Note that that this will produce two textboxes. The only difference: you'll be able to edit the value of the Gradio component on top, and you won't be able to edit the variant on the bottom (i.e. the textbox will be disabled). 
+
+Perhaps a more interesting example is with the `Image` component:
+
+```py
+import gradio as gr
+
+with gr.Blocks() as demo:
+   gr.Image(interactive=True)
+   gr.Image(interactive=False)
+
+demo.launch()
+```
+
+The interactive version of the component is much more complex -- you can upload and edit images, draw sketches, etc. -- while the static version does not do any of that. 
+
+Not every component has an interactive version (for example, the `gr.AnnotatedImage` only appears as a static version since there's no way to interactively change the value of the annotations or the image. However, its important to know about these two versions since Gradio will by default use the interactive version (if available) of a component if that component is used as the input to any event; otherwise, the static version will be used (e.g. if the component is only used as an output or to display data). For example:
+
+```py
+import gradio as gr
+
+with gr.Blocks() as demo:
+   im1 = gr.Image()
+   im2 = gr.Image()
+   im1.change(lambda x:x, im1, im2)
+
+demo.launch()
+```
+
+Gradio will render the top image as interactive and the bottom image as static. When you design custom components, you **must** accept the `interactive` keyword in your component constructor, and in the frontend, you can create different versions of your component depending on whether this parameter is True of False.
+
+2. 
 
 
 # Installation
