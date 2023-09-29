@@ -1,4 +1,4 @@
-# Custom Component Beta
+# Guide to Custom Components 
 
 > A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y
 >
