@@ -73,12 +73,41 @@ demo.launch()
 
 Gradio will render the top image as interactive and the bottom image as static. When you design custom components, you **must** accept the `interactive` keyword in your component constructor, and in the frontend, you can create different versions of your component depending on whether this parameter is True of False.
 
-2. The `value` and how it is preprocessed/postprocessed
+**2. The `value` and how it is preprocessed/postprocessed**
 
 The most important attribute of a component is its `value`. Every component has a `value` and it is this value that is typically set by the user in the frontend (if the component is interactive) or displayed to the user. It is also this value that is sent to the backend function when a user triggers an event, or returned by the user's function e.g. at the end of a prediction. 
 
-So this value is passed around quite a bit -- but sometimes the format of the value needs to change 
+So this value is passed around quite a bit -- but sometimes the format of the value needs to change between the frontend and backend. Take a look at this example:
 
+```py
+import numpy as np
+import gradio as gr
+
+def sepia(input_img):
+    sepia_filter = np.array([
+        [0.393, 0.769, 0.189], 
+        [0.349, 0.686, 0.168], 
+        [0.272, 0.534, 0.131]
+    ])
+    sepia_img = input_img.dot(sepia_filter.T)
+    sepia_img /= sepia_img.max()
+    return sepia_img
+
+demo = gr.Interface(sepia, gr.Image(shape=(200, 200)), "image")
+demo.launch()
+```
+
+This will create a Gradio app which has an `Image` component as the input and the output. In the frontend, the `Image` component will actually **send the data back to the server as a base64 string** (as an aside, in Gradio 4.0, this will change to a filepath) but this is **converted to a numpy array before it is sent to a user's function** (we chose numpy array by default because it is a common choice for machine learning engineers, though the `Image` component also supports other formats using the `type` parameter). Conversely, when the user returns a numpy array from their function, the numpy array is converted to a base64 image so that it can be sent to the frontend and displayed by the Image component.
+
+Where do these conversions happen? They happen in the `preprocess` and `postprocess` methods of your components. These are two important methods that you will need to write for your custom component. Taking a look at existing components' implementation will help you understand the way that these should be written.
+
+**3. Examples**
+
+Gradio apps support providing example inputs -- and these are very useful in helping users getting started to use your Gradio app. In `gr.Interface`, you provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. For these examples, a miniature version of your component is used to display a preview showing the example value. 
+
+When you create a custom component, create a "miniature" version of your frontend component in `/frontend/example/[ComponentName].svelte` -- this will be used for examples. 
+
+Now that we have those concepts clear, let's start building custom components 🚀 
 
 # Installation
 
