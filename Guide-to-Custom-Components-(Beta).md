@@ -12,7 +12,7 @@ This Guide covers the process of creating your own custom component. **We'd love
 
 **Prerequisites**
 
-Besides a working familiarity with the `gradio` library, you'll also need to know some basic Python and/or JavaScript (Svelte), depending on the kind of Custom Component you are trying to create. Custom Components are created by duplicating an existing component (i.e. using it as a template) and then making changes. So there are three types of changes you could make:
+Besides a working familiarity with the `gradio` library (including Gradio Blocks), you'll also need to know some basic Python and/or JavaScript (Svelte), depending on the kind of Custom Component you are trying to create. Custom Components are created by duplicating an existing component (i.e. using it as a template) and then making changes. So there are three types of changes you could make:
 
 1. Change the way that the data is processed in the backend but keep the frontend the same (example: modify the `Video` component to pass in video data as a numpy array instead of a filepath) - in which case you only need to know Python
 2. Change the way that the component looks or behaves in the frontend but keep the data processing the same (example: modify the `Model3D` component to show the axes as well as light sources) - in which case you mainly need to know Svelte)
@@ -23,6 +23,8 @@ In all three cases, you generally don't need to know Python or Svelte *too* deep
 # Gradio Concepts
 
 _Note_: you can skip this section, if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
+
+
 
 
 # Installation
