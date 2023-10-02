@@ -8,27 +8,23 @@
 
 Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
 
-This Guide covers the process of creating your own custom component. **We'd love to get your feedback** on this process, particularly before we release 4.0. 
+This guide covers the process of creating your own custom component. **We'd love to get your feedback** on this process, particularly before we release 4.0. 
 
 **Prerequisites**
 
-Besides a working familiarity with the `gradio` library (including Gradio Blocks), you'll also need to know some basic Python and/or JavaScript (Svelte), depending on the kind of Custom Component you are trying to create. Custom Components are created by duplicating an existing component (i.e. using it as a template) and then making changes. So there are three types of changes you could make:
+Besides a working familiarity with the `gradio` library (including Gradio Blocks), you'll also need to know some basic Python and/or TypeScript (Svelte), depending on the kind of Custom Component you are trying to create. Custom Components are created by duplicating an existing component (i.e. using it as a template) and then making changes. So there are three types of changes you could make:
 
-1. **Backend-only changes:** Change the way that the data is processed in the backend but keep the frontend the same (example: modify the `Video` component to pass in video data as a numpy array instead of a filepath) - in which case you only need to know Python
-2. **Frontend-only changes:**: Change the way that the component looks or behaves in the frontend but keep the data processing the same (example: modify the `Model3D` component to show the axes as well as light sources) - in which case you mainly need to know Svelte)
-3. **Both**: (Most commonly), make changes to the backend and the frontend (example: modify the Gallery component to be able to display videos alongside images) -- in which case you need to know Python and Svelte
+1. Change the way that the data is processed in the backend but keep the frontend the same (example: modify the `Video` component to pass in video data as a numpy array instead of a filepath) - in which case you only need to know Python
+2. Change the way that the component looks or behaves in the frontend but keep the data processing the same (example: modify the `Model3D` component to show the axes as well as light sources) - in which case you mainly need to know Svelte)
+3. (Most commonly), make changes to the backend and the frontend (example: modify the `Gallery` component to be able to display videos alongside images) -- in which case you need to know Python and Svelte
 
-Even if you are making changes to the frontend, you generally don't need to know too much Svelte, particularly if you are tweaking an existing component. 
-
-Resources to learn Svelte:
-* Svelte's official interactive tutorial is very nice and how most of the Gradio team learned Svelte: https://learn.svelte.dev/tutorial/your-first-component
-* If you prefer videos: https://www.youtube.com/watch?v=LIfIRdRlD58&ab_channel=Academind
+In all three cases, you generally don't need to know Python or Svelte *too* deeply, particularly when you are tweaking an existing component. 
 
 # Gradio Concepts
 
 In this section, we discuss a few important concepts when it comes to components in Gradio
 
-_Note_: you can skip this section, if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
+_Note_: you can skip this section if you are familiar with the internals of the Gradio library, such as each component's `preprocess` and `postprocess` methods.
 
 **1. Interactive vs. Static**
 
@@ -62,7 +58,7 @@ demo.launch()
 
 The interactive version of the component is much more complex -- you can upload and edit images, draw sketches, etc. -- while the static version does not do any of that. 
 
-Not every component has an interactive version (for example, the `gr.AnnotatedImage` only appears as a static version since there's no way to interactively change the value of the annotations or the image. However, its important to know about these two versions since Gradio will by default use the interactive version (if available) of a component if that component is used as the input to any event; otherwise, the static version will be used (e.g. if the component is only used as an output or to display data). For example:
+Not every component has an interactive version (for example, the `gr.AnnotatedImage` only appears as a static version since there's no way to interactively change the value of the annotations or the image. However, it's important to know about these two versions since Gradio will by default use the interactive version (if available) of a component if that component is used as the input to any event; otherwise, the static version will be used (e.g. if the component is only used as an output or to display data). For example:
 
 ```py
 import gradio as gr
@@ -75,7 +71,7 @@ with gr.Blocks() as demo:
 demo.launch()
 ```
 
-Gradio will render the top image as interactive and the bottom image as static. When you design custom components, you **must** accept the `interactive` keyword in your component constructor, and in the frontend, you can create different versions of your component depending on whether this parameter is True of False.
+Gradio will render the top image as interactive and the bottom image as static. When you design custom components, you **must** accept the `interactive` keyword in your component constructor, and in the frontend, you can create different versions of your component depending on whether this parameter is True or False.
 
 **2. The `value` and how it is preprocessed/postprocessed**
 
@@ -107,7 +103,7 @@ Where do these conversions happen? They happen in the `preprocess` and `postproc
 
 **3. Examples**
 
-Gradio apps support providing example inputs -- and these are very useful in helping users getting started to use your Gradio app. In `gr.Interface`, you provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. For these examples, a miniature version of your component is used to display a preview showing the example value. 
+Gradio apps support providing example inputs -- and these are very useful in helping users get started using your Gradio app. In `gr.Interface`, you can provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. For these examples, a miniature version of your component is used to display a preview showing the example value. 
 
 When you create a custom component, create a "miniature" version of your frontend component in `/frontend/example/[ComponentName].svelte` -- this will be used for examples. 
 
@@ -156,7 +152,7 @@ This is a boolean which dictates whether or not the CLI should install the pytho
 
 ### `--npm-install <install command>`
 
-When `--install` is passed, by default the `create` command will run `npm i` to install the javascript dependencies. If you wish to pass additional flags or use a different package manager then you can use this option. If the command contains spaces, remeber to wrap it in quotes. eg: `--npm-install "pnpm i"`
+When `--install` is passed, by default the `create` command will run `npm i` to install the javascript dependencies. If you wish to pass additional flags or use a different package manager, then you can use this option. If the command contains spaces, remeber to wrap it in quotes. eg: `--npm-install "pnpm i"`
 
 ## `gradio_component dev`
 
