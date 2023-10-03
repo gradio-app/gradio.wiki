@@ -123,7 +123,7 @@ You will need to have:
 * A version of `gradio` that supports Custom Components. Currently, we recommend:
 
 ```bash
-pip install gradio==3.45.0b9
+pip install gradio==3.45.0b11
 ```
 
 # Getting started
