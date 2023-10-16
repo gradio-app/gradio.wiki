@@ -1,5 +1,3 @@
-# Guide to Custom Components 
-
 > A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y
 >
 > [![Gradio custom component tutorial video thumbnail](https://img.youtube.com/vi/6gt_CgD8r4Y/0.jpg)](https://www.youtube.com/watch?v=6gt_CgD8r4Y)
