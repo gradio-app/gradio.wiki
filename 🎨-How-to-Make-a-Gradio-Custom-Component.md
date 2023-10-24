@@ -532,7 +532,7 @@ This will define `_value` to be the rendered (HTML) version of the raw (BBCode s
 
 Now, go back to your app, and your component should mostly work! If you edit the interactive version, and type in raw BBCode, like "[b]Hello[/b]" and click out, it should be replaced with the rendered HTML.
 
-But let's improve the styling. Go to the CSS section and remove any styling that involve the `input` element. Replace it with:
+But let's improve the styling. Go to the CSS section and remove any styling that involves the `input` element. Replace it with:
 
 ```css
 	.container > div.text-container
@@ -568,11 +568,11 @@ But let's improve the styling. Go to the CSS section and remove any styling that
 	}
 ```
 
-Now, go back to your app, and you should see a much nicer, functioning RichTextbox!
+Now, go back to your app, and you should see a much nicer, functioning `RichTextbox`!
 
 * **Backend changes**
 
-Because the "processing" of this component is very simple -- it just sends the raw bbcode to a user's function, we don't need to change the `.preprocess()` or `.postprocess()` methods. But since we support BBCode, we can choose a more exciting `example_input`! For example, you could do:
+Because the "processing" of this component is very simple -- it just sends the raw BBCode to a user's function and presumably receives raw BBCode as output, we don't need to change the `.preprocess()` or `.postprocess()` methods. But since we support BBCode, we can choose a more exciting `example_input`! For example, you could replace the `example_inputs` function with:
 
 ```py
     def example_inputs(self) -> Any:
