@@ -94,7 +94,7 @@ demo = gr.Interface(sepia, gr.Image(shape=(200, 200)), "image")
 demo.launch()
 ```
 
-This will create a Gradio app which has an `Image` component as the input and the output. In the frontend, the `Image` component will actually **send the data back to the server as a base64 string** (as an aside, in Gradio 4.0, this will change to a filepath) but this is **converted to a numpy array before it is sent to a user's function** (we chose numpy array by default because it is a common choice for machine learning engineers, though the `Image` component also supports other formats using the `type` parameter). Conversely, when the user returns a numpy array from their function, the numpy array is converted to a base64 image so that it can be sent to the frontend and displayed by the Image component.
+This will create a Gradio app which has an `Image` component as the input and the output. In the frontend, the `Image` component will actually **upload the file to the server and send the filepath** but this is **converted to a numpy array before it is sent to a user's function** (we chose numpy array by default because it is a common choice for machine learning engineers, though the `Image` component also supports other formats using the `type` parameter). Conversely, when the user returns a numpy array from their function, the numpy array is converted to a base64 image so that it can be sent to the frontend and displayed by the Image component.
 
 Where do these conversions happen? They happen in the `preprocess` and `postprocess` methods of your components. These are two important methods that you will need to write for your custom component. Taking a look at existing components' implementation will help you understand the way that these should be written.
 
