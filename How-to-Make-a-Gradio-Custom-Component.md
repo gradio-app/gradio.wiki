@@ -98,13 +98,28 @@ This will create a Gradio app which has an `Image` component as the input and th
 
 Where do these conversions happen? They happen in the `preprocess` and `postprocess` methods of your components. These are two important methods that you will need to write for your custom component. Taking a look at existing components' implementation will help you understand the way that these should be written.
 
-**3. Examples vs. the Main Component **
+**3. Example vs. Regular Component**
 
 Gradio apps support providing example inputs -- and these are very useful in helping users get started using your Gradio app. In `gr.Interface`, you can provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. In this screenshot, we show an example image that corresponds to the input `Image` component:
 
 <img width="784" alt="image" src="https://github.com/gradio-app/gradio/assets/1778297/a3cb2133-2ffc-4cdf-9a83-3e8363b57ea6">
 
 As a result, **every Gradio component that can be used as an input** must include an `Example` version, i.e. a miniature version of your component that used to display a preview of an example value. 
+
+In the frontend folder corresponding to your component, you'll see two files:
+* `Example.svelte`: this corresponds to the "example version" of your component
+* `Index.svelte`: this corresponds to the "regular version"
+
+In the backend, you typically don't need to do anything -- unless you would like to modify the "value" that is sent to the frontend `Example.svelte`. If so, you can add an `as_example()` method to your class which takes in a single parameter (the original value) and returns the modified value. Let's see a quick example:
+
+In the `Radio.py` backend, we see this `as_example()` function:
+
+```py
+    def as_example(self, input_data):
+        return next((c[0] for c in self.choices if c[1] == input_data), None)
+```
+
+Since `self.choices` is a list of tuples corresponding to `(display_name, value)`, this converts the value to 
 
 When you create a custom component, create a "miniature" version of your frontend component in `/frontend/example/[ComponentName].svelte` -- this will be used for examples. 
 
