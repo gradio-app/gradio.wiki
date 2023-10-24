@@ -188,7 +188,7 @@ Instead of `SimpleTextbox`, you can use any Gradio component as a template. `Sim
 
 ## Example: a `RichTextbox`
 
-Let's apply these steps to create our very own Gradio custom component: a `Textbox` that can support bold, italics, colors, and other rich text formatting. 
+Let's apply these steps to create our very own Gradio custom component: a variant of `Textbox` called `RichTextbox` that can support bold, italics, colors, and other rich text formatting. 
 
 ### 1. `create`
 
