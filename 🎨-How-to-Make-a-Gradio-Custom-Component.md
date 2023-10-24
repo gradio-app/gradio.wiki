@@ -291,7 +291,7 @@ with
 let el: HTMLDivElement;
 ```
 
-Delete the `<label>` element and this line: `export let placeholder = "";`.
+Delete this line: `export let placeholder = "";`.
 
 Now, if you go back to your demo app, you'll see that the textboxes have disappeared and instead you'll have some blank space. If you click on the blank space, you'll be able to type text there, as if it was a textbox. 
 
