@@ -158,15 +158,22 @@ You will need to have:
 * [Python 3.8+](https://www.python.org/downloads/)
 * [Node.js v16.14+](https://nodejs.dev/en/download/package-manager/)
 * [pnpm 8.1+](https://pnpm.io/8.x/installation)
-* A version of `gradio` that supports Custom Components. Currently, we recommend:
+* A version of `gradio` that supports custom components. Currently, we recommend:
 
 ```bash
-pip install gradio==3.45.0b11
+pip install gradio==3.45.0b13
 ```
 
-# Getting started
 
-Installing the latest beta will give you access to a new `gradio_component` CLI.
+## The Custom Components Workflow
+
+The Custom Components workflow consists of 3 steps: `create`, `dev`, and `build`. 
+
+* `create`: creates a template for you to start developing a custom component
+* `dev`: launches a development server with a sample app & hot reloading allowing you to easily develop your custom component
+* `build`: builds the Python package corresponding to your custom component -- this makes things official!
+
+### `create`
 
 Bootstrap a new template by running the following:
 
