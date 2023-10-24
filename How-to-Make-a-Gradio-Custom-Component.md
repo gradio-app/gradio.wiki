@@ -241,6 +241,60 @@ This will print the address where the frontend server is running. For me, it is 
 
 This app is running in reload mode -- so if you make any changes in `richtextbox/backend` or `richtextbox/frontend`, you'll see them reflected live in your app. (Of course, you can also make changes to the demo itself!) 
 
+Let's make some changes:
+
+* **Frontend changes**
+
+First, in order to display rich text, we can't use a HTML textbox. We'll need to use an editable `<div>`. So we replace this code (note that the existing code you see might be slightly different depending on the version of gradio you are using):
+
+```html
+		<input
+			data-testid="textbox"
+			type="text"
+			class="scroll-hide"
+			bind:value
+			bind:this={el}
+			{placeholder}
+			disabled={mode === "static"}
+			dir={rtl ? "rtl" : "ltr"}
+			on:keypress={handle_keypress}
+		/>
+```
+
+with 
+
+```html
+		<div
+			data-testid="textbox"
+			contenteditable=true
+			class="text-container"
+			class:disabled={mode === "static"}
+			bind:this={el}
+			on:keypress={handle_keypress}
+			role="textbox" 
+			tabindex="0"
+			dir={rtl ? "rtl" : "ltr"}
+		>
+```
+
+This replaces the `<input type="text"> with a `<div contenteditable=true>`. It also changes the class attributes and adds `role` and `tabindex` props for accessibility. 
+
+Similarly, replace
+
+```js
+let el: HTMLTextAreaElement | HTMLInputElement;
+```
+
+with 
+
+```js
+let el: HTMLDivElement;
+```
+
+Delete the `<label>` element and this line: `export let placeholder = "";`.
+
+
+
 
 # Video Tutorial
 
