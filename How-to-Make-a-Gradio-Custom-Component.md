@@ -184,7 +184,7 @@ gradio cc create MyComponent --template SimpleTextbox --install
 
 Instead of `MyComponent`, give your component any name. 
 
-Instead of `SimpleTextbox`, you can use any Gradio component as a template. `SimpleTextbox` is actually a special component that a stripped-down version of the Textbox that makes it particularly useful when creating your first custom component. Some other components that are good if you are starting out: `SimpleDropdown` or `File`.
+Instead of `SimpleTextbox`, you can use any Gradio component as a template. `SimpleTextbox` is actually a special component that a stripped-down version of the `Textbox` component that makes it particularly useful when creating your first custom component. Some other components that are good if you are starting out: `SimpleDropdown` or `File`.
 
 ### 2. `dev`
 
