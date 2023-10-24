@@ -217,11 +217,11 @@ Once, we'
 
 ## Example: a `RichTextbox`
 
-Let's apply these steps to create our very own Gradio custom component: a variant of `Textbox` called `RichTextbox` that can support bold, italics, colors, and other rich text formatting. 
+Let's apply these steps to create our very own Gradio custom component: a variant of `Textbox` called `RichTextbox` that can support bold, italics, colors, and other rich text formatting. We'll use [BBCode](https://en.wikipedia.org/wiki/BBCode) as a convenient way to mark up the rich formatting that we want (e.g. `Hello [b]World[/b], my name is [color=green]Abubakar[/color]`).
 
 ### 1. `create`
 
-Run
+Run:
 
 ```bash
 gradio cc create RichTextbox --template SimpleTextbox --install
@@ -229,7 +229,7 @@ gradio cc create RichTextbox --template SimpleTextbox --install
 
 ### 2. `dev`
 
-A folder named `richtextbox` should be created in your working directory. Open this folder in your favorite code editor. Using a terminal, enter the folder and run 
+A folder named `richtextbox` should be created in your working directory. Open this folder in your favorite code editor. Using a terminal, enter the folder and run:
 
 ```bash
 gradio cc dev
@@ -237,7 +237,7 @@ gradio cc dev
 
 This will print the address where the frontend server is running. For me, it is `http://localhost:7861/` though yours may be different. Open this in your browser. You'll see a sample Gradio app that is created by running the code in the `richtextbox/demo/app.py` file.
 
-This app is running in reload mode -- so if you make any changes in `richtextbox/backend` or `richtextbox/frontend`, you'll see them reflected live in your app. (Of course, you can also make changes to the demo itself!)
+This app is running in reload mode -- so if you make any changes in `richtextbox/backend` or `richtextbox/frontend`, you'll see them reflected live in your app. (Of course, you can also make changes to the demo itself!) 
 
 
 # Video Tutorial
