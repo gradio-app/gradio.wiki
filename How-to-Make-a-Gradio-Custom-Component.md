@@ -235,7 +235,9 @@ A folder named `richtextbox` should be created in your working directory. Open t
 gradio cc dev
 ```
 
-This will print the address where the frontend server is running. For me, it is `http://localhost:7861/` though yours may be different. Open this in your browser. 
+This will print the address where the frontend server is running. For me, it is `http://localhost:7861/` though yours may be different. Open this in your browser. You'll see a sample Gradio app that is created by running the code in the `richtextbox/demo/app.py` file.
+
+This app is running in reload mode -- so if you make any changes in `richtextbox/backend` or `richtextbox/frontend`, you'll see them reflected live in your app. (Of course, you can also make changes to the demo itself!)
 
 
 # Video Tutorial
