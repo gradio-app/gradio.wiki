@@ -347,7 +347,226 @@ In the javscript section of your Svelte app, add this:
 
 Now, if you go back to your app, you'll notice that you won't be able to edit the static `RichTextbox` anymore. And if you start editing the interactive `RichTextbox`, you'll be able to type in anything, but as soon as you click out, it'll get replaced with a blank value. That's because we never change the value of `_value`. We'll work on this next.
 
-Create another file inside `richtextbox/frontend/` called `utils.js`. 
+Create another file inside `richtextbox/frontend/` called `utils.js` with this code:
+
+```js
+// JS function to convert BBCode and HTML code - http;//coursesweb.net/javascript/
+var BBCodeHTML = function() {
+    var me = this;            // stores the object instance
+    var token_match = /{[A-Z_]+[0-9]*}/ig;
+  
+    // regular expressions for the different bbcode tokens
+    var tokens = {
+      'URL' : '((?:(?:[a-z][a-z\\d+\\-.]*:\\/{2}(?:(?:[a-z0-9\\-._~\\!$&\'*+,;=:@|]+|%[\\dA-F]{2})+|[0-9.]+|\\[[a-z0-9.]+:[a-z0-9.]+:[a-z0-9.:]+\\])(?::\\d*)?(?:\\/(?:[a-z0-9\\-._~\\!$&\'*+,;=:@|]+|%[\\dA-F]{2})*)*(?:\\?(?:[a-z0-9\\-._~\\!$&\'*+,;=:@\\/?|]+|%[\\dA-F]{2})*)?(?:#(?:[a-z0-9\\-._~\\!$&\'*+,;=:@\\/?|]+|%[\\dA-F]{2})*)?)|(?:www\\.(?:[a-z0-9\\-._~\\!$&\'*+,;=:@|]+|%[\\dA-F]{2})+(?::\\d*)?(?:\\/(?:[a-z0-9\\-._~\\!$&\'*+,;=:@|]+|%[\\dA-F]{2})*)*(?:\\?(?:[a-z0-9\\-._~\\!$&\'*+,;=:@\\/?|]+|%[\\dA-F]{2})*)?(?:#(?:[a-z0-9\\-._~\\!$&\'*+,;=:@\\/?|]+|%[\\dA-F]{2})*)?)))',
+      'LINK' : '([a-z0-9\-\./]+[^"\' ]*)',
+      'EMAIL' : '((?:[\\w\!\#$\%\&\'\*\+\-\/\=\?\^\`{\|\}\~]+\.)*(?:[\\w\!\#$\%\'\*\+\-\/\=\?\^\`{\|\}\~]|&)+@(?:(?:(?:(?:(?:[a-z0-9]{1}[a-z0-9\-]{0,62}[a-z0-9]{1})|[a-z])\.)+[a-z]{2,6})|(?:\\d{1,3}\.){3}\\d{1,3}(?:\:\\d{1,5})?))',
+      'TEXT' : '(.*?)',
+      'SIMPLETEXT' : '([a-zA-Z0-9-+.,_ ]+)',
+      'INTTEXT' : '([a-zA-Z0-9-+,_. ]+)',
+      'IDENTIFIER' : '([a-zA-Z0-9-_]+)',
+      'COLOR' : '([a-z]+|#[0-9abcdef]+)',
+      'NUMBER'  : '([0-9]+)'
+    };
+  
+    var bbcode_matches = [];        // matches for bbcode to html
+  
+    var html_tpls = [];             // html templates for html to bbcode
+  
+    var html_matches = [];          // matches for html to bbcode
+  
+    var bbcode_tpls = [];           // bbcode templates for bbcode to html
+  
+    /**
+     * Turns a bbcode into a regular rexpression by changing the tokens into
+     * their regex form
+     */
+    var _getRegEx = function(str) {
+      var matches = str.match(token_match);
+      var nrmatches = matches.length;
+      var i = 0;
+      var replacement = '';
+  
+      if (nrmatches <= 0) {
+        return new RegExp(preg_quote(str), 'g');        // no tokens so return the escaped string
+      }
+  
+      for(; i < nrmatches; i += 1) {
+        // Remove {, } and numbers from the token so it can match the
+        // keys in tokens
+        var token = matches[i].replace(/[{}0-9]/g, '');
+  
+        if (tokens[token]) {
+          // Escape everything before the token
+          replacement += preg_quote(str.substr(0, str.indexOf(matches[i]))) + tokens[token];
+  
+          // Remove everything before the end of the token so it can be used
+          // with the next token. Doing this so that parts can be escaped
+          str = str.substr(str.indexOf(matches[i]) + matches[i].length);
+        }
+      }
+  
+      replacement += preg_quote(str);      // add whatever is left to the string
+  
+      return new RegExp(replacement, 'gi');
+    };
+  
+    /**
+     * Turns a bbcode template into the replacement form used in regular expressions
+     * by turning the tokens in $1, $2, etc.
+     */
+    var _getTpls = function(str) {
+      var matches = str.match(token_match);
+      var nrmatches = matches.length;
+      var i = 0;
+      var replacement = '';
+      var positions = {};
+      var next_position = 0;
+  
+      if (nrmatches <= 0) {
+        return str;       // no tokens so return the string
+      }
+  
+      for(; i < nrmatches; i += 1) {
+        // Remove {, } and numbers from the token so it can match the
+        // keys in tokens
+        var token = matches[i].replace(/[{}0-9]/g, '');
+        var position;
+  
+        // figure out what $# to use ($1, $2)
+        if (positions[matches[i]]) {
+          position = positions[matches[i]];         // if the token already has a position then use that
+        } else {
+          // token doesn't have a position so increment the next position
+          // and record this token's position
+          next_position += 1;
+          position = next_position;
+          positions[matches[i]] = position;
+        }
+  
+        if (tokens[token]) {
+          replacement += str.substr(0, str.indexOf(matches[i])) + '$' + position;
+          str = str.substr(str.indexOf(matches[i]) + matches[i].length);
+        }
+      }
+  
+      replacement += str;
+  
+      return replacement;
+    };
+  
+    /**
+     * Adds a bbcode to the list
+     */
+    me.addBBCode = function(bbcode_match, bbcode_tpl) {
+      // add the regular expressions and templates for bbcode to html
+      bbcode_matches.push(_getRegEx(bbcode_match));
+      html_tpls.push(_getTpls(bbcode_tpl));
+  
+      // add the regular expressions and templates for html to bbcode
+      html_matches.push(_getRegEx(bbcode_tpl));
+      bbcode_tpls.push(_getTpls(bbcode_match));
+    };
+  
+    /**
+     * Turns all of the added bbcodes into html
+     */
+    me.bbcodeToHtml = function(str) {
+      var nrbbcmatches = bbcode_matches.length;
+      var i = 0;
+  
+      for(; i < nrbbcmatches; i += 1) {
+        str = str.replace(bbcode_matches[i], html_tpls[i]);
+      }
+  
+      return str;
+    };
+  
+    /**
+     * Turns html into bbcode
+     */
+    me.htmlToBBCode = function(str) {
+      var nrhtmlmatches = html_matches.length;
+      var i = 0;
+  
+      for(; i < nrhtmlmatches; i += 1) {
+        str = str.replace(html_matches[i], bbcode_tpls[i]);
+      }
+  
+      return str;
+    }
+  
+    /**
+     * Quote regular expression characters plus an optional character
+     * taken from phpjs.org
+     */
+    function preg_quote (str, delimiter) {
+      return (str + '').replace(new RegExp('[.\\\\+*?\\[\\^\\]$(){}=!<>|:\\' + (delimiter || '') + '-]', 'g'), '\\$&');
+    }
+  
+    // adds BBCodes and their HTML
+    me.addBBCode('[b]{TEXT}[/b]', '<strong>{TEXT}</strong>');
+    me.addBBCode('[i]{TEXT}[/i]', '<em>{TEXT}</em>');
+    me.addBBCode('[u]{TEXT}[/u]', '<span style="text-decoration:underline;">{TEXT}</span>');
+    me.addBBCode('[s]{TEXT}[/s]', '<span style="text-decoration:line-through;">{TEXT}</span>');
+    me.addBBCode('[color={COLOR}]{TEXT}[/color]', '<span style="color:{COLOR}">{TEXT}</span>');
+  };
+
+export var bbcodeParser = new BBCodeHTML();       // creates object instance of BBCodeHTML()
+``` 
+
+In `Index.svelte`, add this to the top of the JavaScript section:
+
+```js
+	import {bbcodeParser} from "./utils";
+```
+
+and add this after you define `_value`:
+
+```js
+	$: {
+		_value = bbcodeParser.bbcodeToHtml(value || "");
+	}
+```
+
+This will define `_value` to be the rendered (HTML) version of the raw (BBCode string) `value`, and update `_value` whenever `value` changes.
+
+Now, go back to your app, and your component should mostly work! If you edit the interactive version, and type in raw BBCode, like "[b]Hello[/b]" and click out, it should be replaced with the rendered HTML.
+
+But let's improve the styling. Go to the CSS section and remove any styling that involve the `input` element. Replace it with:
+
+```css
+	.container > div.text-container
+	{
+		border: var(--input-border-width) solid var(--input-border-color);
+		border-radius: var(--input-radius);
+	}
+
+	div.text-container {
+		display: block;
+		position: relative;
+		outline: none !important;
+		box-shadow: var(--input-shadow);
+		background: var(--input-background-fill);
+		padding: var(--input-padding);
+		width: 100%;
+		color: var(--body-text-color);
+		font-weight: var(--input-text-weight);
+		font-size: var(--input-text-size);
+		line-height: var(--line-sm);
+		border: none;
+	}
+	div.text-container:disabled
+	{
+		-webkit-text-fill-color: var(--body-text-color);
+		-webkit-opacity: 1;
+		opacity: 1;
+	}
+
+	div.text-container:focus {
+		box-shadow: var(--input-shadow-focus);
+		border-color: var(--input-border-color-focus);
+	}
+```
 
 # Video Tutorial
 
