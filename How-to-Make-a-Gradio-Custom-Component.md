@@ -568,6 +568,19 @@ But let's improve the styling. Go to the CSS section and remove any styling that
 	}
 ```
 
+Now, go back to your app, and you should see a much nicer, functioning RichTextbox!
+
+* **Backend changes**
+
+Because the "processing" of this component is very simple -- it just sends the raw bbcode to a user's function, we don't need to change the `.preprocess()` or `.postprocess()` methods. But since we support BBCode, we can choose a more exciting `example_input`! For example, you could do:
+
+```py
+    def example_inputs(self) -> Any:
+        return "[b]Hello!![/b]"
+```
+
+🚀🚀 **And that's it! You just created your first Gradio custom component!** 🚀🚀
+
 # Video Tutorial
 
 > A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y, though some details have changed so please use the text above as the reference
