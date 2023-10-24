@@ -277,7 +277,7 @@ with
 		>
 ```
 
-This replaces the `<input type="text"> with a `<div contenteditable=true>`. It also changes the class attributes and adds `role` and `tabindex` props for accessibility. 
+This replaces the `<input type="text">` with a `<div contenteditable=true>`. It also changes the class attributes and adds `role` and `tabindex` props for accessibility. 
 
 Similarly, replace
 
