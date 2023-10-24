@@ -182,10 +182,23 @@ Bootstrap a new template by running the following:
 gradio cc create MyComponent --template SimpleTextbox --install
 ```
 
-Instead of `MyComponent`, you can give your component any name. Instead of `SimpleTextbox`, you can use any Gradio component. `SimpleTextbox` is actually a special component that a stripped-down version of the Textbox that makes it particularly useful when starting out creating a custom component. 
+Instead of `MyComponent`, give your component any name. 
+
+Instead of `SimpleTextbox`, you can use any Gradio component as a template. `SimpleTextbox` is actually a special component that a stripped-down version of the Textbox that makes it particularly useful when creating your first custom component. Some other components that are good if you are starting out: `SimpleDropdown` or `File`.
+
+## Example: a `RichTextbox`
+
+Let's apply these steps to create our very own Gradio custom component: a `Textbox` that can support bold, italics, colors, and other rich text formatting. 
+
+### 1. `create`
 
 
-# Examples
+```bash
+gradio cc create MyComponent --template SimpleTextbox --install
+```
+
+
+# Video Tutorial
 
 > A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y, though some details have changed so please use the text above as the reference
 >
