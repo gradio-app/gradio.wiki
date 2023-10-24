@@ -215,7 +215,13 @@ You'll see several lines that are printed to the console. The most important one
 
 ### 3. `build`
 
-Once, we'
+Once, we're done making our changes, then press CTRL+C (or CMD+C) to exit the dev server, and type in:
+
+```bash
+gradio cc build
+```
+
+And you're done! You'll now have the Python package wheel that you can publish to pypi.
 
 ## Example: a `RichTextbox`
 
@@ -583,6 +589,17 @@ Because the "processing" of this component is very simple -- it just sends the r
     def example_inputs(self) -> Any:
         return "[b]Hello!![/b]"
 ```
+
+### 3. `build`:
+
+Now press CTRL+C (or CMD+C) in the terminal to exist the development server. Run:
+
+```bash
+gradio cc build
+```
+
+And you'll soon have the Python package wheel for your custom component that you can [upload to pypi](https://realpython.com/pypi-publish-python-package/#upload-your-package).
+
 
 🚀🚀 **And that's it! You just created your first Gradio custom component!** 🚀🚀
 
