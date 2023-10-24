@@ -4,7 +4,7 @@
 
 # Introduction
 
-Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
+Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. You can publish your components so that you can use your custom components on Hugging Face Spaces, and so other users can use them as well. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
 
 This guide covers the process of creating your own custom component. **We'd love to get your feedback** on this process, particularly before we release 4.0. 
 
