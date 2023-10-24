@@ -6,9 +6,8 @@
 
 Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. You can publish your components so that you can use your custom components on Hugging Face Spaces, and so other users can use them as well. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
 
-This guide covers the process of creating your own custom component. **We'd love to get your feedback** on this process, particularly before we release 4.0. 
 
-**Prerequisites**
+# Prerequisites
 
 Besides a working familiarity with the `gradio` library (including Gradio Blocks), you'll also need to know some basic Python and/or TypeScript (Svelte), depending on the kind of Custom Component you are trying to create. Custom Components are created by duplicating an existing component (i.e. using it as a template) and then making changes. So there are three types of changes you could make:
 
