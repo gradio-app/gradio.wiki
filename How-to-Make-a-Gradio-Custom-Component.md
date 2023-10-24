@@ -72,7 +72,7 @@ Gradio will render the top image as interactive and the bottom image as static. 
 
 **2. The `value` and how it is preprocessed/postprocessed**
 
-The most important attribute of a component is its `value`. Every component has a `value` and it is this value that is typically set by the user in the frontend (if the component is interactive) or displayed to the user. It is also this value that is sent to the backend function when a user triggers an event, or returned by the user's function e.g. at the end of a prediction. 
+The most important attribute of a component is its `value`. Every component has a `value` and it is this value that is typically set by the user in the frontend (if the component is interactive) or displayed to the user (if it is static). It is also this value that is sent to the backend function when a user triggers an event, or returned by the user's function e.g. at the end of a prediction. 
 
 So this value is passed around quite a bit -- but sometimes the format of the value needs to change between the frontend and backend. Take a look at this example:
 
