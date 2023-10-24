@@ -188,9 +188,17 @@ Instead of `SimpleTextbox`, you can use any Gradio component as a template. `Sim
 
 ### 2. `dev`
 
+After the previous step, a new folder with your component's name in lower case should have been created. Start the development server by **entering the folder**, and running:
+
 ```bash
-gradio cc create MyComponent --template SimpleTextbox --install
+gradio cc dev
 ```
+
+You'll see several lines that are printed to the console. The most important one is the one that says;
+
+> Frontend Server (Go here): http://localhost:7861/
+
+(The port number might be different for you). Click on that link to launch the demo app in hot reload mode. 
 
 
 
