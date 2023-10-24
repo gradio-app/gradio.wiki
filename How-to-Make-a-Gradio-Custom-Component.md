@@ -99,7 +99,7 @@ This will create a Gradio app which has an `Image` component as the input and th
 
 Where do these conversions happen? They happen in the `preprocess` and `postprocess` methods of your components. These are two important methods that you will need to write for your custom component. Taking a look at existing components' implementation will help you understand the way that these should be written.
 
-**3. Example vs. Regular Component**
+**3. The "Example Version" of a Component**
 
 Gradio apps support providing example inputs -- and these are very useful in helping users get started using your Gradio app. In `gr.Interface`, you can provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. At the bottom of this screenshot, we show an example image that corresponds to the input `Image` component:
 
