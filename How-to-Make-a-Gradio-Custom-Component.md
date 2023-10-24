@@ -209,9 +209,11 @@ You'll see several lines that are printed to the console. The most important one
 
 > Frontend Server (Go here): http://localhost:7861/
 
-(The port number might be different for you). Click on that link to launch the demo app in hot reload mode. 
+(The port number might be different for you). Click on that link to launch the demo app in hot reload mode. **Now, you can start making changes to the backend and frontend** you'll see the results reflected live in the sample app. (We'll go through a real example below).
 
+### 3. `build`
 
+Once, we'
 
 ## Example: a `RichTextbox`
 
@@ -225,8 +227,15 @@ Run
 gradio cc create RichTextbox --template SimpleTextbox --install
 ```
 
-A folder named `richtextbox` should be created in your working directory
+### 2. `dev`
 
+A folder named `richtextbox` should be created in your working directory. Open this folder in your favorite code editor. Using a terminal, enter the folder and run 
+
+```bash
+gradio cc dev
+```
+
+This will print the address where the frontend server is running. For me, it is `http://localhost:7861/` though yours may be different. Open this in your browser. 
 
 
 # Video Tutorial
