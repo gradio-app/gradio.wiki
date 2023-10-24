@@ -101,7 +101,9 @@ Where do these conversions happen? They happen in the `preprocess` and `postproc
 
 **3. The "Example Version" of a Component**
 
-Gradio apps support providing example inputs -- and these are very useful in helping users get started using your Gradio app. In `gr.Interface`, you can provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. At the bottom of this screenshot, we show an example image that corresponds to the input `Image` component:
+Gradio apps support providing example inputs -- and these are very useful in helping users get started using your Gradio app. In `gr.Interface`, you can provide examples using the `examples` keyword, and in Blocks, you can provide examples using the special `gr.Examples` component. 
+
+E.g. at the bottom of this screenshot, we show an miniature example image of a cheetah that, when clicked, will populate the same image in the input `Image` component:
 
 <img width="784" alt="image" src="https://github.com/gradio-app/gradio/assets/1778297/a3cb2133-2ffc-4cdf-9a83-3e8363b57ea6">
 
