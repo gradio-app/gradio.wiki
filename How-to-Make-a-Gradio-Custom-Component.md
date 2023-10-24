@@ -345,6 +345,9 @@ In the javscript section of your Svelte app, add this:
 	}
 ```
 
+Now, if you go back to your app, you'll notice that you won't be able to edit the static `RichTextbox` anymore. And if you start editing the interactive `RichTextbox`, you'll be able to type in anything, but as soon as you click out, it'll get replaced with a blank value. That's because we never change the value of `_value`. We'll work on this next.
+
+Create another file inside `richtextbox/frontend/` called `utils.js`. 
 
 # Video Tutorial
 
