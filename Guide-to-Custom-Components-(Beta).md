@@ -1,7 +1,3 @@
-> A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y
->
-> [![Gradio custom component tutorial video thumbnail](https://img.youtube.com/vi/6gt_CgD8r4Y/0.jpg)](https://www.youtube.com/watch?v=6gt_CgD8r4Y)
-
 # Introduction
 
 Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. You can publish your components so that you can use your custom components on Hugging Face Spaces, and so other users can use them as well. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
@@ -197,3 +193,7 @@ This folder contains the frontend for your custom component. It contains three s
 Only the `static` folder is required the others are optional.
 
 # Examples
+
+> A video tutorial is available here: https://youtu.be/6gt_CgD8r4Y, though some details have changed so please use the text above as the reference
+>
+> [![Gradio custom component tutorial video thumbnail](https://img.youtube.com/vi/6gt_CgD8r4Y/0.jpg)](https://www.youtube.com/watch?v=6gt_CgD8r4Y)
