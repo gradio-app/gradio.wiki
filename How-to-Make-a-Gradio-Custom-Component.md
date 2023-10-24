@@ -176,7 +176,7 @@ The Custom Components workflow consists of 3 steps: `create`, `dev`, and `build`
 
 ### 1. `create`
 
-Bootstrap a new template by running the following:
+Bootstrap a new template by running the following in any working directory:
 
 ```bash
 gradio cc create MyComponent --template SimpleTextbox --install
@@ -186,16 +186,28 @@ Instead of `MyComponent`, give your component any name.
 
 Instead of `SimpleTextbox`, you can use any Gradio component as a template. `SimpleTextbox` is actually a special component that a stripped-down version of the Textbox that makes it particularly useful when creating your first custom component. Some other components that are good if you are starting out: `SimpleDropdown` or `File`.
 
+### 2. `dev`
+
+```bash
+gradio cc create MyComponent --template SimpleTextbox --install
+```
+
+
+
 ## Example: a `RichTextbox`
 
 Let's apply these steps to create our very own Gradio custom component: a variant of `Textbox` called `RichTextbox` that can support bold, italics, colors, and other rich text formatting. 
 
 ### 1. `create`
 
+Run
 
 ```bash
-gradio cc create MyComponent --template SimpleTextbox --install
+gradio cc create RichTextbox --template SimpleTextbox --install
 ```
+
+A folder named `richtextbox` should be created in your working directory
+
 
 
 # Video Tutorial
