@@ -293,7 +293,57 @@ let el: HTMLDivElement;
 
 Delete the `<label>` element and this line: `export let placeholder = "";`.
 
+Now, if you go back to your demo app, you'll see that the textboxes have disappeared and instead you'll have some blank space. If you click on the blank space, you'll be able to type text there, as if it was a textbox. 
 
+Now, let's add some event triggers -- while we're editing the div, we want to display the raw BBcode string. Once we stop editing the div, we want to convert it to rendered HTML. Let's update the `<div>` we defined earlier like this:
+
+```html
+		<div
+			data-testid="textbox"
+			contenteditable=true
+			class="text-container"
+			class:disabled={mode === "static"}
+			bind:this={el}
+			on:keypress={handle_keypress}
+			on:blur={handle_blur}
+			on:focus={handle_focus}
+			role="textbox" 
+			tabindex="0"
+			dir={rtl ? "rtl" : "ltr"}
+		>
+		{#if is_being_edited}
+			{value}
+		{:else}
+			{@html _value}
+		{/if}
+		</div>
+```
+
+In the javscript section of your Svelte app, add this:
+
+```js
+	let is_being_edited = false;
+	let _value = "";
+
+	async function handle_blur(): Promise<void> {
+		await tick();
+		if (mode === "static") {
+			return;
+		}
+		value = el.innerText
+		is_being_edited = false;
+		el.innerText = "";
+	}
+
+	async function handle_focus(): Promise<void> {
+		await tick();
+		if (mode === "static") {
+			el.blur();
+			return;
+		}
+		is_being_edited = true;
+	}
+```
 
 
 # Video Tutorial
