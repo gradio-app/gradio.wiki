@@ -2,6 +2,7 @@
 
 Gradio 4.0 will introduce **Custom Components** -- the ability for developers to create their own custom components and use them in Gradio apps. You can publish your components as Python packages so that other users can use them as well. Users will be able to use all of Gradio's existing functions, such as `gr.Blocks`, `gr.Interface`, API usage, themes, etc. with Custom Components.
 
+We'll start by covering some basic Gradio concepts. If you'd like, you can skip down to the Quickstart.
 
 # Prerequisites
 
