@@ -219,7 +219,12 @@ Once, we'
 
 ## Example: a `RichTextbox`
 
-Let's apply these steps to create our very own Gradio custom component: a variant of `Textbox` called `RichTextbox` that can support bold, italics, colors, and other rich text formatting. We'll use [BBCode](https://en.wikipedia.org/wiki/BBCode) as a convenient way to input the rich formatting that we want (e.g. `Hello [b]World[/b], my name is [color=green]Abubakar[/color]`) and we'll want our rich textbox to display the formatting when we are finished editing the value.
+Let's apply these steps to create our very own Gradio custom component: a variant of `Textbox` called `RichTextbox` that can support bold, italics, colors, and other rich text formatting. 
+
+We'll use [BBCode](https://en.wikipedia.org/wiki/BBCode) as a convenient way to input the rich formatting that we want (e.g. `Hello [b]World[/b], my name is [color=green]Abubakar[/color]`) and we'll want our rich textbox to display the formatting when we are finished editing the value. Here's what it looks like:
+
+https://github.com/gradio-app/gradio/assets/1778297/1e6e73ed-8655-45e3-b186-f3a7fca7a886
+
 
 ### 1. `create`
 
