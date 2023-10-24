@@ -178,12 +178,10 @@ The Custom Components workflow consists of 3 steps: `create`, `dev`, and `build`
 Bootstrap a new template by running the following:
 
 ```bash
-# bootstrap a new app and component
-gradio_component create MyComponent --template Textbox --install
-cd mycomponent
-# start the dev server
-gradio_component dev
+gradio cc create MyComponent --template SimpleTextbox --install
 ```
+
+Instead of `MyComponent`, you can give your component any name. Instead of `SimpleTextbox`, you can use any Gradio component. `SimpleTextbox` is actually a special component that a stripped-down version of the Textbox that makes it particularly useful when starting out creating a custom component. 
 
 
 # Examples
