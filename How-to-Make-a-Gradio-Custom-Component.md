@@ -190,13 +190,16 @@ Instead of `SimpleTextbox`, you can use any Gradio component as a template. `Sim
 
 After the previous step, a new folder with your component's name in lower case should have been created. Open the newly-created folder in your favorite code editor and you should see the following file directory structure:
 
-- mycomponent
--- backend
--- frontend
--- demo
+```
+- backend/
+- frontend/
+- demo/
 - pyproject.toml
+```
 
-Start the development server by **entering the folder**, and running:
+The `backend/` and `frontend/` folders contain the code for the respective parts of your new component, and the `demo/` folder contains the code for a sample Gradio app that we'll use to preview our component as we develop it. The `pyproject.toml` will be used to build our component in the next step
+
+Start the development server by **entering the new folder**, and running:
 
 ```bash
 gradio cc dev
