@@ -110,7 +110,7 @@ In the frontend folder corresponding to your component, you'll see two files:
 * `Example.svelte`: this corresponds to the "example version" of your component
 * `Index.svelte`: this corresponds to the "regular version"
 
-In the backend, you typically don't need to do anything -- unless you would like to modify the "value" that is sent to the frontend `Example.svelte`. If so, you can add an `as_example()` method to your class which takes in a single parameter (the original value) and returns the modified value. Let's see a quick example:
+In the backend, you typically don't need to do anything -- unless you would like to modify the user-provided "value" of the examples to something else before it is sent to the frontend `Example.svelte`. If so, you can add an `as_example()` method to your class which takes in a single parameter (the original value) and returns the modified value. Let's see a quick example:
 
 In the `Radio.py` backend, we see this `as_example()` function:
 
@@ -119,9 +119,33 @@ In the `Radio.py` backend, we see this `as_example()` function:
         return next((c[0] for c in self.choices if c[1] == input_data), None)
 ```
 
-Since `self.choices` is a list of tuples corresponding to `(display_name, value)`, this converts the value to 
+Since `self.choices` is a list of tuples corresponding to `(display_name, value)`, this converts the value that a user provides to the display value (or if the value is not present in `self.choices`, it is converted to `None`). 
 
-When you create a custom component, create a "miniature" version of your frontend component in `/frontend/example/[ComponentName].svelte` -- this will be used for examples. 
+In the `Radio.svelte` frontend, we see this as the entire `Example.svelte`:
+
+```js
+<script lang="ts">
+	export let value: string;
+	export let type: "gallery" | "table";
+	export let selected = false;
+</script>
+
+<div
+	class:table={type === "table"}
+	class:gallery={type === "gallery"}
+	class:selected
+>
+	{value}
+</div>
+
+<style>
+	.gallery {
+		padding: var(--size-1) var(--size-2);
+	}
+</style>
+```
+
+It simply displays the value in a `<div>`. What is `type`? It is a variable that can be either `"gallery"` or `"table"` depending on how the examples are displayed. The `"gallery"` form is used when the examples correspond to a single input component, whiel the `"table"` form is used when a user has multiple input components, and the examples need to populate all of them. You can adjust the display style depending on this variable. You can also adjust how the examples are displayed if a user "selects" a particular example by using the `selected` variable.
 
 Now that we have those concepts clear, let's start building custom components 🚀 
 
