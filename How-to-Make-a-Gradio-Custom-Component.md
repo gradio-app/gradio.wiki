@@ -104,7 +104,7 @@ Gradio apps support providing example inputs -- and these are very useful in hel
 
 <img width="784" alt="image" src="https://github.com/gradio-app/gradio/assets/1778297/a3cb2133-2ffc-4cdf-9a83-3e8363b57ea6">
 
-As a result, **every Gradio component that can be used as an input** must include an `Example` version, i.e. a miniature version of your component that used to display a preview of an example value. 
+As a result, **every Gradio component that can be used as an input** must include an "example version", i.e. a miniature version of your component that used to display a preview of an example value. 
 
 In the frontend folder corresponding to your component, you'll see two files:
 * `Example.svelte`: this corresponds to the "example version" of your component
